@@ -1,4 +1,4 @@
-from .layout_builder import PanelLayoutBuilder
+from .service import SolarArrayService
 
 # Data from the task description
 sample_data = [
@@ -16,5 +16,11 @@ sample_data = [
 
 
 if __name__ == "__main__":
-    panel_layout = PanelLayoutBuilder(sample_data).build()
-    print(panel_layout)
+    result = SolarArrayService().calculate(sample_data)
+
+    print("Mounts:")
+    for mount in result.mounts:
+        print(mount)
+    print("Joints:")
+    for joint in result.joints:
+        print(joint)
