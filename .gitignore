@@ -1,0 +1,14 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+.pytest_cache/
+.coverage
+
+# Other files - helpfull for development
+description.md
+image.png
+old_file.py
+backend_dev_task.pdf
