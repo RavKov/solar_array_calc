@@ -87,6 +87,51 @@ pytest
 
 The tests cover layout building, mount placement, joint placement, and the `SolarArrayService` using the sample data from the task specification.
 
+## Linting and formatting
+
+Check code style locally (same checks as CI):
+
+```bash
+ruff check src tests
+ruff format --check src tests
+```
+
+Auto-format:
+
+```bash
+ruff format src tests
+```
+
+## Pre-commit
+
+Install git hooks to run the same checks automatically before each commit:
+
+```bash
+pip install -r requirements.txt
+pre-commit install
+```
+
+On every commit, pre-commit runs:
+
+- trailing whitespace / end-of-file fixes
+- **Ruff** — lint (with auto-fix) and format
+- **Pytest** — test suite
+
+Run all hooks manually without committing:
+
+```bash
+pre-commit run --all-files
+```
+
+## CI
+
+GitHub Actions runs on every push and pull request:
+
+- **Ruff** — lint and format check
+- **Pytest** — test suite
+
+Workflow file: [`.github/workflows/ci.yml`](.github/workflows/ci.yml). Tested on Python 3.10 and 3.12.
+
 ## Project structure
 
 ```

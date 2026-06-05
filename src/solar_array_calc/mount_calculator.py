@@ -63,16 +63,18 @@ class MountCalculator:
             last.right - self.EDGE_CLEARANCE,
         )
         if not rafters:
+            x_start = self.rafters_config.x_start
             raise ValueError(
                 f"No rafters found for segment x=[{first.x + self.EDGE_CLEARANCE}, "
-                f"{last.right - self.EDGE_CLEARANCE}] with x_start={self.rafters_config.x_start}"
+                f"{last.right - self.EDGE_CLEARANCE}] with x_start={x_start}"
             )
 
         first_support_x = self._end_support_x(first, rafters, side="left")
         last_support_x = self._end_support_x(last, rafters, side="right")
         if first_support_x > last_support_x:
             raise ValueError(
-                f"Cannot place segment supports: first ({first_support_x}) > last ({last_support_x}) "
+                "Cannot place segment supports: "
+                f"first ({first_support_x}) > last ({last_support_x}) "
                 f"for panels x={first.x}..{last.right}"
             )
 
@@ -87,7 +89,7 @@ class MountCalculator:
 
         offset = cfg.x_offset
 
-        # Finding the first rafter index in the range that is greater than or equal to x_min
+        # First rafter index in range that is >= x_min.
         first_index = math.ceil((x_min - cfg.x_start) / offset)
         x = cfg.x_start + first_index * offset
         rafters = []
@@ -118,7 +120,7 @@ class MountCalculator:
         first_support_x: float,
         last_support_x: float,
     ) -> list[float]:
-        """Select rafters along a segment so consecutive gaps do not exceed SPAN_LIMIT."""
+        """Select rafters so consecutive gaps do not exceed SPAN_LIMIT."""
         selected = [first_support_x]
         if first_support_x == last_support_x:
             return selected
@@ -136,8 +138,9 @@ class MountCalculator:
             )
             if next_rafter is None:
                 raise ValueError(
-                    f"Cannot satisfy span limit on segment: no rafter within "
-                    f"{self.SPAN_LIMIT} of x={current} before reaching x={last_support_x}"
+                    "Cannot satisfy span limit on segment: no rafter within "
+                    f"{self.SPAN_LIMIT} of x={current} "
+                    f"before reaching x={last_support_x}"
                 )
 
             selected.append(next_rafter)

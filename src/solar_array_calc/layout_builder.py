@@ -1,6 +1,6 @@
 from collections import defaultdict
 
-from .models import Panel, PanelSegment, PanelRow, PanelLayout
+from .models import Panel, PanelLayout, PanelRow, PanelSegment
 
 
 class PanelLayoutBuilder:

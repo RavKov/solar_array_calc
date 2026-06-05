@@ -10,7 +10,8 @@ class JointCalculator:
     Attributes:
         MAX_NEIGHBOUR_DISTANCE: Maximum gap that counts as adjacent for both
             horizontal panel connections and vertical row boundaries
-            (vertical gap was not specified in the task description so we assume 1 unit).
+            (vertical gap was not specified in the task description,
+            so we assume 1 unit).
     """
 
     MAX_NEIGHBOUR_DISTANCE = 1
@@ -44,7 +45,7 @@ class JointCalculator:
                 row, rows[row_index + 1]
             )
 
-            # If there are no upper/lower neighbours, add joints to the top/bottom edges of the row
+            # No adjacent row above/below: place joints on this row's edges.
             for connection_x in connection_xs:
                 if not adjacent_above:
                     self._add_joint(joints, connection_x, top_y)
