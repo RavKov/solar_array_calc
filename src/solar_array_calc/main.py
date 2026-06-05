@@ -1,6 +1,4 @@
-from .layout_builder import PanelLayoutBuilder
-from .models import RaftersConfig
-from .mount_calculator import MountCalculator
+from .service import SolarArrayService
 
 # Data from the task description
 sample_data = [
@@ -18,11 +16,11 @@ sample_data = [
 
 
 if __name__ == "__main__":
-    panel_layout = PanelLayoutBuilder(sample_data).build()
-    mounts = MountCalculator(RaftersConfig()).calculate(panel_layout)
+    result = SolarArrayService().calculate(sample_data)
 
-    print("Layout:")
-    print(panel_layout)
     print("Mounts:")
-    for mount in mounts:
+    for mount in result.mounts:
         print(mount)
+    print("Joints:")
+    for joint in result.joints:
+        print(joint)
