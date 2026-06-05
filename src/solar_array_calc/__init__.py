@@ -1,6 +1,7 @@
 """Solar array mount and joint calculation package."""
 
 from .layout_builder import PanelLayoutBuilder
+from .mount_calculator import MountCalculator
 from .models import (
     CalculationResult,
     Joint,
@@ -18,6 +19,7 @@ __all__ = [
     "Mount",
     "Panel",
     "PanelLayout",
+    "MountCalculator",
     "PanelLayoutBuilder",
     "PanelRow",
     "PanelSegment",

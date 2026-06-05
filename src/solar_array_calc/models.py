@@ -55,7 +55,7 @@ class Panel:
 
     def __repr__(self):
         return (
-            f"Panel(x={self.x}, y={self.y}, width={self.width}, height={self.height})"
+            f"Panel(x={self.x}, y={self.y}, right={self.right}, bottom={self.bottom})"
         )
 
 

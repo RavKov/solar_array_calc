@@ -1,4 +1,6 @@
 from .layout_builder import PanelLayoutBuilder
+from .models import RaftersConfig
+from .mount_calculator import MountCalculator
 
 # Data from the task description
 sample_data = [
@@ -17,4 +19,10 @@ sample_data = [
 
 if __name__ == "__main__":
     panel_layout = PanelLayoutBuilder(sample_data).build()
+    mounts = MountCalculator(RaftersConfig()).calculate(panel_layout)
+
+    print("Layout:")
     print(panel_layout)
+    print("Mounts:")
+    for mount in mounts:
+        print(mount)
