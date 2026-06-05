@@ -4,10 +4,14 @@ from .models import Panel, PanelSegment, PanelRow, PanelLayout
 
 
 class PanelLayoutBuilder:
-    """Builder for the panel layout.
+    """Builds a structured panel layout from raw top-left coordinates.
 
-    Args:
-        panel_points: List of panel points.
+    Panels are grouped into rows (same y), then into horizontal segments
+    where the gap between neighbours is less than 1 unit.
+
+    Attributes:
+        MAX_NEIGHBOUR_DISTANCE: Maximum horizontal gap that
+            keeps panels in the same segment (default 1 unit).
     """
 
     MAX_NEIGHBOUR_DISTANCE = 1
@@ -22,11 +26,12 @@ class PanelLayoutBuilder:
         ]
         self._check_panel_overlaps()
 
-    def build(self):
-        """Build the panel layout.
+    def build(self) -> PanelLayout:
+        """Group panels into rows and segments.
 
         Returns:
-            PanelLayout: The panel layout built from the panel points.
+            PanelLayout with rows ordered top to bottom and panels ordered
+            left to right within each segment.
         """
         initial_rows = self._get_initial_rows()
 
@@ -36,13 +41,15 @@ class PanelLayoutBuilder:
 
         return PanelLayout(panel_rows)
 
-    def _check_panel_overlaps(self):
+    def _check_panel_overlaps(self) -> None:
+        """Raise ValueError if any panel overlaps another."""
         for panel in self.panels:
             for other_panel in self.panels:
                 if panel != other_panel and panel.overlaps(other_panel):
                     raise ValueError(f"Panel {panel} overlaps with {other_panel}")
 
     def _get_initial_rows(self) -> dict[float, list[Panel]]:
+        """Group panels by their top y-coordinate (one row per y)."""
         initial_rows = defaultdict(list)
         for panel in self.panels:
             initial_rows[panel.y].append(panel)
@@ -50,6 +57,7 @@ class PanelLayoutBuilder:
         return dict(initial_rows)
 
     def _build_panel_segments(self, row: list[Panel]) -> list[PanelSegment]:
+        """Split a row into segments where consecutive panels have gap < 1."""
         segments = []
         for index, panel in enumerate(row):
             if (
